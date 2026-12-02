@@ -1,5 +1,5 @@
 const API = import.meta.env.VITE_API_URL || ''; // '' in dev (Vite proxies /api), Render URL in production
-
+console.log(API)
 export async function uploadPothole({ blob, lat, lng, accuracy, score, confidence, bbox }) {
   const fd = new FormData();
   fd.append('image', blob, 'pothole.jpg');

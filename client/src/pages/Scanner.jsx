@@ -8,8 +8,8 @@ import '../scanner.css';
 
 // Tune these on real roads
 const CFG = {
-  conf: 0.5,            // min model confidence to show a box
-  strongConf: 0.7,      // one detection this sure is saved immediately
+  conf: 0.65,            // min model confidence to show a box
+  strongConf: 0.8,      // one detection this sure is saved immediately
   needHits: 2,          // otherwise: this many hits...
   windowFrames: 4,      // ...within the last N frames
   restCooldownMs: 5000, // standing still: min gap between saves
@@ -20,7 +20,7 @@ const CFG = {
   maxFixAgeS: 3,        // ignore GPS fixes older than this (seconds)
   movingSpeed: 3,       // m/s (about 11 km/h) counts as "moving"
   aheadM: 0,            // optional: metres from phone to pothole when moving (try 3-5)
-  ignoreTop: 0.35,      // ignore boxes centred in the top 35% (far away)
+  ignoreTop: 0.4,      // ignore boxes centred in the top 35% (far away)
 };
 
 const toRad = (d) => (d * Math.PI) / 180;
@@ -83,8 +83,7 @@ export default function Scanner() {
         if (stop) return;
         setStatus('Starting camera...');
         stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
-          audio: false,
+                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 } },
         });
         if (stop) { stream.getTracks().forEach((t) => t.stop()); return; }
         const v = videoRef.current; v.srcObject = stream; await v.play();

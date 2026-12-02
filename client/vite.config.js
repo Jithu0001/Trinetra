@@ -6,5 +6,9 @@ import basicSsl from '@vitejs/plugin-basic-ssl';
 export default defineConfig({
   plugins: [react(), basicSsl()],
   optimizeDeps: { exclude: ['onnxruntime-web'] },
-  server: { host: true, proxy: { '/api': 'http://localhost:5000' } },
+  server: { host: true, proxy: { '/api': 'http://localhost:5000' },
+    headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Embedder-Policy': 'credentialless',
+    }, },
 });
