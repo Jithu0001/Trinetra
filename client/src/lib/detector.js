@@ -2,10 +2,8 @@ import * as ort from 'onnxruntime-web';
 
 // WASM files are served from client/public/ort (copied from node_modules/onnxruntime-web/dist)
 ort.env.wasm.wasmPaths = '/ort/';
-// Extra threads only work when the page is cross-origin isolated (see vercel.json and vite.config.js)
-const canThread = typeof crossOriginIsolated !== 'undefined' && crossOriginIsolated;
-ort.env.wasm.numThreads = canThread ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
-console.log('ORT threads:', ort.env.wasm.numThreads, '| isolated:', canThread);
+ort.env.wasm.numThreads = 1;
+console.log('ORT threads:', ort.env.wasm.numThreads, '| isolated:');
 
 const SIZE = 416; // must equal the imgsz used when exporting best.onnx
 const off = typeof document !== 'undefined' ? document.createElement('canvas') : null;
